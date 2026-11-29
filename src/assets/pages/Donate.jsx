@@ -1,8 +1,12 @@
 
 import { useState } from "react";
 
-function Donate() {
-  const [donorName, setDonorName] = useState("");
+function Donate({ registeredUser }) {
+
+  const [donorName, setDonorName] = useState(
+    registeredUser.name
+  );
+
   const [foodName, setFoodName] = useState("");
   const [quantity, setQuantity] = useState("");
   const [location, setLocation] = useState("");
@@ -10,9 +14,11 @@ function Donate() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    alert("Thank you! Your food donation details have been submitted.");
+    alert(
+      "Thank you " + donorName +
+      "! Your food donation details have been submitted successfully."
+    );
 
-    setDonorName("");
     setFoodName("");
     setQuantity("");
     setLocation("");
@@ -21,17 +27,19 @@ function Donate() {
   return (
     <div className="min-h-screen bg-gray-100 px-4 py-12">
 
-      <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 shadow-lg">
+      <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 shadow-xl">
 
-       
         <div className="mb-8 text-center">
+
           <h1 className="text-4xl font-bold text-green-700">
             Donate Food
           </h1>
 
           <p className="mt-3 text-gray-600">
+            Welcome, {registeredUser.name}!
             Share your surplus food and help people in need.
           </p>
+
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -43,7 +51,6 @@ function Donate() {
 
             <input
               type="text"
-              placeholder="Enter your name"
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
               required
@@ -84,7 +91,7 @@ function Donate() {
 
           <div>
             <label className="mb-2 block font-semibold text-gray-700">
-              Location
+              Pickup Location
             </label>
 
             <input
@@ -107,7 +114,6 @@ function Donate() {
         </form>
 
       </div>
-
     </div>
   );
 }
