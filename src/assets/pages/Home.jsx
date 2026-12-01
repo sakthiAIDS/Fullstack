@@ -18,7 +18,7 @@ function Home() {
           </h2>
 
           <p className="mb-10 text-lg text-white">
-            Don't waste food. Help needy people.
+            Don't waste food. Help needy people!
           </p>
 
           <Link
