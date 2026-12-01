@@ -1,27 +1,44 @@
 
 import { useState } from "react";
+import api from "../../api";
 
 function Donate({ registeredUser }) {
 
   const [donorName, setDonorName] = useState(
-    registeredUser.name
+    registeredUser?.name || ""
   );
 
   const [foodName, setFoodName] = useState("");
   const [quantity, setQuantity] = useState("");
   const [location, setLocation] = useState("");
+  const [expiryDate, setExpiryDate] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert(
-      "Thank you " + donorName +
-      "! Your food donation details have been submitted successfully."
-    );
+    try {
+      await api.post("/donations", {
+        foodName: foodName,
+        quantity: Number(quantity),
+        location: location,
+        expiryDate: expiryDate,
+        donor: registeredUser._id
+      });
 
-    setFoodName("");
-    setQuantity("");
-    setLocation("");
+      alert(
+        "Thank you " + donorName +
+        "! Your food donation submitted successfully."
+      );
+
+      setFoodName("");
+      setQuantity("");
+      setLocation("");
+      setExpiryDate("");
+
+    } catch (error) {
+      alert("Donation failed. Please try again.");
+      console.log(error);
+    }
   };
 
   return (
@@ -36,7 +53,7 @@ function Donate({ registeredUser }) {
           </h1>
 
           <p className="mt-3 text-gray-600">
-            Welcome, {registeredUser.name}!
+            Welcome, {donorName}!
             Share your surplus food and help people in need.
           </p>
 
@@ -54,7 +71,7 @@ function Donate({ registeredUser }) {
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3"
             />
           </div>
 
@@ -69,7 +86,7 @@ function Donate({ registeredUser }) {
               value={foodName}
               onChange={(e) => setFoodName(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3"
             />
           </div>
 
@@ -85,7 +102,7 @@ function Donate({ registeredUser }) {
               onChange={(e) => setQuantity(e.target.value)}
               min="1"
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3"
             />
           </div>
 
@@ -100,13 +117,27 @@ function Donate({ registeredUser }) {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-gray-700">
+              Expiry Date
+            </label>
+
+            <input
+              type="date"
+              value={expiryDate}
+              onChange={(e) => setExpiryDate(e.target.value)}
+              required
+              className="w-full rounded-lg border border-gray-300 px-4 py-3"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-green-700 py-3 text-lg font-semibold text-white transition hover:bg-green-800"
+            className="w-full rounded-lg bg-green-700 py-3 text-lg font-semibold text-white hover:bg-green-800"
           >
             Submit Donation
           </button>
@@ -114,6 +145,7 @@ function Donate({ registeredUser }) {
         </form>
 
       </div>
+
     </div>
   );
 }
