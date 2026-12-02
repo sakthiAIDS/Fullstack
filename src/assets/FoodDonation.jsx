@@ -1,4 +1,3 @@
-
 function FoodDonation() {
   return (
     <div>
@@ -8,5 +7,4 @@ function FoodDonation() {
     </div>
   );
 }
-
 export default FoodDonation;

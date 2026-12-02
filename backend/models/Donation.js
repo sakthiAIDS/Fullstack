@@ -1,6 +1,4 @@
-
 const mongoose = require("mongoose");
-
 const donationSchema = new mongoose.Schema(
   {
     foodName: {
@@ -43,5 +41,4 @@ const donationSchema = new mongoose.Schema(
   },
   { timestamps: true, strict: true }
 );
-
 module.exports = mongoose.model("Donation", donationSchema);

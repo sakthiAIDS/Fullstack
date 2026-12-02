@@ -1,34 +1,33 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
+import api from "../../api";
 function Login({ registeredUser, onLogin }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!registeredUser) {
-      alert("Please register first!");
-      navigate("/register");
-      return;
-    }
+    try {
+      const response = await api.post("/users/login", {
+        email: email,
+        password: password
+      });
 
-    if (
-      email === registeredUser.email &&
-      password === registeredUser.password
-    ) {
-      onLogin();
+      onLogin(response.data.user);
 
-      alert("Login Successful!");
+      setMessage("Login Successful!");
 
       navigate("/donate");
-    } else {
-      alert("Invalid Email or Password!");
+
+    } catch (error) {
+      setMessage("Invalid Email or Password!");
+      console.log(error);
     }
   };
 
@@ -76,6 +75,10 @@ function Login({ registeredUser, onLogin }) {
               className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
             />
           </div>
+
+          <p className="text-center text-green-700">
+            {message}
+          </p>
 
           <button
             type="submit"

@@ -1,117 +1,68 @@
-
 const Donation = require("../models/Donation");
-
 exports.createDonation = async (req, res, next) => {
   try {
-    const { foodName, quantity, description, location, expiryDate } = req.body;
-
-    if (!foodName || !quantity || !location || !expiryDate) {
-      return res.status(400).json({
-        message: "Please provide all required fields"
-      });
-    }
-
-    const donation = await Donation.create({
-      foodName,
-      quantity,
-      description,
-      location,
-      expiryDate,
-      donor: req.body.donor
-    });
-
+    const donation = await Donation.create(req.body);
     res.status(201).json({
       message: "Food donation created successfully",
       donation
     });
   } catch (error) {
-    next(error);
+    res.status(500).json({
+      message: "Donation failed"
+    });
   }
 };
-
-// READ all donations
 exports.getDonations = async (req, res, next) => {
   try {
-    const donations = await Donation.find()
-      .populate("donor", "name email")
-      .sort({ createdAt: -1 });
-
+    const donations = await Donation.find();
     res.status(200).json(donations);
   } catch (error) {
-    next(error);
+    res.status(500).json({
+      message: "Unable to get donations"
+    });
   }
 };
-
 exports.getDonationById = async (req, res, next) => {
   try {
     const donation = await Donation.findById(req.params.id);
 
-    if (!donation) {
-      return res.status(404).json({
-        message: "Donation not found"
-      });
-    }
-
     res.status(200).json(donation);
+
   } catch (error) {
-    next(error);
+    res.status(500).json({
+      message: "Unable to find donation"
+    });
   }
 };
-
 exports.updateDonation = async (req, res, next) => {
   try {
-    const allowed = [
-      "foodName",
-      "quantity",
-      "description",
-      "location",
-      "expiryDate",
-      "status"
-    ];
-
-    const updates = {};
-
-    for (const key of allowed) {
-      if (req.body[key] !== undefined) {
-        updates[key] = req.body[key];
-      }
-    }
-
     const donation = await Donation.findByIdAndUpdate(
       req.params.id,
-      updates,
-      { new: true, runValidators: true }
+      req.body,
+      { new: true }
     );
-
-    if (!donation) {
-      return res.status(404).json({
-        message: "Donation not found"
-      });
-    }
 
     res.status(200).json({
       message: "Donation updated successfully",
       donation
     });
+
   } catch (error) {
-    next(error);
+    res.status(500).json({
+      message: "Unable to update donation"
+    });
   }
 };
-
 exports.deleteDonation = async (req, res, next) => {
   try {
     const donation = await Donation.findByIdAndDelete(req.params.id);
-
-    if (!donation) {
-      return res.status(404).json({
-        message: "Donation not found"
-      });
-    }
 
     res.status(200).json({
       message: "Donation deleted successfully"
     });
   } catch (error) {
-    next(error);
+    res.status(500).json({
+      message: "Unable to delete donation"
+    });
   }
 };

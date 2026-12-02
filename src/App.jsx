@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./assets/pages/Home";
@@ -9,30 +10,34 @@ import Register from "./assets/pages/Register";
 
 function App() {
 
-  const registeredUser = JSON.parse(
-    localStorage.getItem("registeredUser") || "null"
-  );
+  const [registeredUser, setRegisteredUser] = useState(() => {
+    return JSON.parse(localStorage.getItem("registeredUser") || "null");
+  });
+
+  const handleLogin = (user) => {
+    setRegisteredUser(user);
+    localStorage.setItem("registeredUser", JSON.stringify(user));
+  };
 
   return (
     <BrowserRouter>
-
       <Routes>
-
         <Route path="/" element={<Home />} />
 
         <Route path="/about" element={<About />} />
 
         <Route path="/register" element={<Register />} />
 
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/login"
+          element={<Login onLogin={handleLogin} />}
+        />
 
         <Route
           path="/donate"
           element={<Donate registeredUser={registeredUser} />}
         />
-
       </Routes>
-
     </BrowserRouter>
   );
 }
