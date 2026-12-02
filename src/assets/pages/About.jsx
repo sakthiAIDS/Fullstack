@@ -35,7 +35,7 @@ function About() {
           </h2>
 
           <p className="text-gray-600">
-            To create a world where no edible food goes to waste.
+            To create a world where no edible food goes to waste!
           </p>
         </div>
 
