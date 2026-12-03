@@ -41,7 +41,7 @@ function Login({ registeredUser, onLogin }) {
         </h1>
 
         <p className="mb-8 text-center text-gray-500">
-          Login to continue your food donation journey.
+          Login to continue your food donation journey
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
