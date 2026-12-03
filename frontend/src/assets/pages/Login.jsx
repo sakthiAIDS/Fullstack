@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api";
-function Login({ registeredUser, onLogin }) {
+
+function Login({ onLogin }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,19 +15,21 @@ function Login({ registeredUser, onLogin }) {
     e.preventDefault();
 
     try {
-      const response = await api.post("/users/login", {
+      const response = await api.post("/auth/login", {
         email: email,
         password: password
       });
 
-      onLogin(response.data.user);
+      onLogin(response.data.user, response.data.token);
 
       setMessage("Login Successful!");
 
       navigate("/donate");
 
     } catch (error) {
-      setMessage("Invalid Email or Password!");
+      setMessage(
+        error.response?.data?.message || "Invalid Email or Password!"
+      );
       console.log(error);
     }
   };
@@ -97,7 +100,7 @@ function Login({ registeredUser, onLogin }) {
           >
             Register
           </Link>
-        </p>
+      </p>
 
       </div>
     </div>

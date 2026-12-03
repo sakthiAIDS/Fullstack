@@ -14,14 +14,21 @@ function App() {
     return JSON.parse(localStorage.getItem("registeredUser") || "null");
   });
 
-  const handleLogin = (user) => {
+  const handleLogin = (user, token) => {
     setRegisteredUser(user);
-    localStorage.setItem("registeredUser", JSON.stringify(user));
+
+    localStorage.setItem(
+      "registeredUser",
+      JSON.stringify(user)
+    );
+
+    localStorage.setItem("token", token);
   };
 
   return (
     <BrowserRouter>
       <Routes>
+
         <Route path="/" element={<Home />} />
 
         <Route path="/about" element={<About />} />
@@ -37,6 +44,7 @@ function App() {
           path="/donate"
           element={<Donate registeredUser={registeredUser} />}
         />
+
       </Routes>
     </BrowserRouter>
   );

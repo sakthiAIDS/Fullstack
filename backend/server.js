@@ -2,6 +2,8 @@ const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
+const authRoutes = require("./routes/authRoutes");
+const errorHandler = require("./middleware/errorhandlingmiddleware");
 dotenv.config()
 connectDB()
 const userRoutes = require("./routes/userRoutes")
@@ -9,6 +11,8 @@ const donationRoutes = require("./routes/donationRoutes")
 const app = express()
 app.use(cors())
 app.use(express.json())
+app.use("/api/auth", authRoutes)
+app.use(errorHandler)
 app.use("/api/users", userRoutes)
 app.use("/api/donations", donationRoutes)
 app.listen(5000, () => {
