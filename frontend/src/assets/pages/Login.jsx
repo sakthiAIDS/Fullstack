@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api";
-
 function Login({ onLogin }) {
 
   const [email, setEmail] = useState("");
@@ -19,7 +18,6 @@ function Login({ onLogin }) {
         email: email,
         password: password
       });
-
       onLogin(response.data.user, response.data.token);
 
       setMessage("Login Successful!");

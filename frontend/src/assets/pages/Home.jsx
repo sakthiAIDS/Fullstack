@@ -5,7 +5,7 @@ return (
           <section className="flex min-h-[85vh] items-center justify-center bg-green-700 px-6 text-center">
           <div className="max-w-3xl">
           <h1 className="mb-6 text-5xl font-bold text-white">
-            Food Donation System
+            Food Donation System!
           </h1>
           <h2 className="mb-5 text-3xl font-semibold text-green-100">
             Share Food, Spread Happiness
