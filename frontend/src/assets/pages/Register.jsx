@@ -33,7 +33,7 @@ function Register() {
       return;
     }
     try {
-      const response = await api.post("/users/register", {
+      const response = await api.post("/auth/register", {
         name: formData.name,
         email: formData.email,
         password: formData.password,

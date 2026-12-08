@@ -15,7 +15,7 @@ function Donate({ registeredUser }) {
         quantity: Number(quantity),
         location: location,
         expiryDate: expiryDate,
-        donor: registeredUser._id
+        donor: registeredUser.id
       };
       await api.post("/donations", data);
       setMessage("Donation submitted successfully!");

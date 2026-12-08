@@ -31,9 +31,9 @@ const corsOptions = {
 app.use(cors(corsOptions))
 app.use(express.json())
 app.use("/api/auth", authRoutes)
-app.use(errorHandler)
 app.use("/api/users", userRoutes)
 app.use("/api/donations", donationRoutes)
+app.use(errorHandler)
 app.listen(5000, () => {
   console.log("Server is running on port 5000")
 })
