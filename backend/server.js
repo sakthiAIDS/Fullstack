@@ -10,7 +10,7 @@ const userRoutes = require("./routes/userRoutes")
 const donationRoutes = require("./routes/donationRoutes")
 const app = express()
 const allowedorigins = [
-  "http://localhost:5173"
+  "fullstack-fqnjwd9ux-sakthi-c3d4.vercel.app"  
 ]
 const corsOptions = {
    origin : function(origin,callback){
